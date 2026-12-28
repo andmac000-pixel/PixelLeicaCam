@@ -1,22 +1,23 @@
-<?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+package com.pixel.leicacam
 
-    <uses-permission android:name="android.permission.CAMERA" />
-    <uses-feature android:name="android.hardware.camera.raw" android:required="true" />
+enum class PixelLens(
+    val label: String,
+    val focalMm: Int,
+    val aperture: String,
+    val approxFov: Float
+) {
+    ULTRAWIDE("0.5x", 12, "ƒ/1.7", 123f),
+    WIDE("1x", 24, "ƒ/1.68", 82f),
+    TELEPHOTO("5x", 110, "ƒ/2.8", 23f)
+}
 
-    <application
-        android:allowBackup="true"
-        android:label="Leica Pixel"
-        android:supportsRtl="true"
-        android:theme="@android:style/Theme.Material.NoActionBar">
-        <activity
-            android:name=".MainActivity"
-            android:exported="true"
-            android:screenOrientation="portrait">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
-    </application>
-</manifest>
+enum class LeicaLook(
+    val title: String,
+    val exposureOffset: Int,
+    val shaderMode: Int
+) {
+    AUTHENTIC("Leica Authentic", -2, 0),
+    VIBRANT("Leica Vibrant", 0, 1),
+    MONOCHROM("Leica Monochrom", -1, 2),
+    CLASSIC_FILM("M-Film 400", -1, 3)
+}
